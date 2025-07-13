@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEFR Word Definitions Demo</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            color: #2d3748; 
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .demo-text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .highlighted-word {
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 5px;
+            transition: all 0.2s ease;
+            margin: 0 2px;
+            position: relative;
+        }
+        .highlighted-word:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .level-b2 { background-color: rgba(253, 126, 20, 0.2); color: #a0670d; border-bottom: 2px solid #fd7e14; }
+        .level-c1 { background-color: rgba(220, 53, 69, 0.2); color: #721c24; border-bottom: 2px solid #dc3545; }
+        .level-c2 { background-color: rgba(139, 0, 0, 0.2); color: #8b0000; border-bottom: 2px solid #8b0000; }
+        
+        .definition-popup {
+            position: absolute;
+            background: #2d3748;
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            max-width: 300px;
+            z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+        
+        .definition-popup.show {
+            display: block;
+        }
+        
+        .definition-popup .word-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .definition-popup .word-level {
+            font-size: 12px;
+            background: rgba(102, 126, 234, 0.2);
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .definition-popup .word-definition {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #e2e8f0;
+            font-style: italic;
+            border-left: 3px solid #667eea;
+            padding-left: 12px;
+        }
+        
+        .definition-popup .close-hint {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .legend h3 {
+            margin-top: 0;
+            color: #2d3748;
+        }
+        
+        .legend-item {
+            display: inline-block;
+            margin: 5px 10px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .instruction {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin: 20px 0;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 CEFR Word Definitions Feature</h1>
+        
+        <p class="instruction">
+            🎯 <strong>Click on any highlighted word below to see its definition!</strong>
+        </p>
+        
+        <div class="demo-text">
+            This is a 
+            <span class="highlighted-word level-b2" data-word="sophisticated" data-level="B2" data-definition="complex and refined; showing great knowledge or experience">sophisticated</span> 
+            <span class="highlighted-word level-c1" data-word="philosophical" data-level="C1" data-definition="relating to the study of ideas about knowledge, truth, and meaning">philosophical</span> 
+            <span class="highlighted-word level-c1" data-word="contemplation" data-level="C1" data-definition="the action of thinking deeply about something">contemplation</span> 
+            about 
+            <span class="highlighted-word level-c1" data-word="unprecedented" data-level="C1" data-definition="never done or known before">unprecedented</span> 
+            <span class="highlighted-word level-c1" data-word="circumstances" data-level="C1" data-definition="conditions or facts that affect a situation">circumstances</span>. 
+            This 
+            <span class="highlighted-word level-c1" data-word="comprehensive" data-level="C1" data-definition="complete and including everything">comprehensive</span> 
+            analysis demonstrates the 
+            <span class="highlighted-word level-c1" data-word="methodology" data-level="C1" data-definition="a system of methods used in a particular area of study">methodology</span> 
+            and 
+            <span class="highlighted-word level-c1" data-word="implementation" data-level="C1" data-definition="the process of putting a decision or plan into effect">implementation</span> 
+            of advanced vocabulary learning.
+        </div>
+        
+        <div class="legend">
+            <h3>CEFR Level Legend:</h3>
+            <span class="legend-item level-b2">B2 - Upper-Intermediate</span>
+            <span class="legend-item level-c1">C1 - Advanced</span>
+            <span class="legend-item level-c2">C2 - Proficient</span>
+        </div>
+        
+        <div style="background: #e7f3ff; padding: 20px; border-radius: 10px; border-left: 4px solid #0066cc;">
+            <h3 style="margin-top: 0; color: #0066cc;">✨ What's New:</h3>
+            <ul style="color: #333;">
+                <li><strong>Interactive Definitions:</strong> Click any highlighted word to see its meaning instantly</li>
+                <li><strong>Smart Caching:</strong> Definitions are cached for faster subsequent lookups</li>
+                <li><strong>AI-Powered:</strong> Unknown words get definitions from your custom OpenAI Assistant</li>
+                <li><strong>Beautiful Tooltips:</strong> Elegant popups with word level and definition</li>
+                <li><strong>Mobile Friendly:</strong> Works perfectly on all devices</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="definition-popup" id="definition-popup">
+        <div class="word-title" id="popup-word"></div>
+        <div class="word-level" id="popup-level"></div>
+        <div class="word-definition" id="popup-definition"></div>
+        <div class="close-hint">Click anywhere to close</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const highlightedWords = document.querySelectorAll('.highlighted-word');
+            const popup = document.getElementById('definition-popup');
+            const popupWord = document.getElementById('popup-word');
+            const popupLevel = document.getElementById('popup-level');
+            const popupDefinition = document.getElementById('popup-definition');
+            
+            highlightedWords.forEach(word => {
+                word.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    
+                    const wordText = this.getAttribute('data-word');
+                    const level = this.getAttribute('data-level');
+                    const definition = this.getAttribute('data-definition');
+                    
+                    // Update popup content
+                    popupWord.textContent = wordText;
+                    popupLevel.textContent = `CEFR Level: ${level}`;
+                    popupDefinition.textContent = `"${definition}"`;
+                    
+                    // Position popup
+                    const rect = this.getBoundingClientRect();
+                    popup.style.left = `${rect.left + window.scrollX}px`;
+                    popup.style.top = `${rect.bottom + window.scrollY + 10}px`;
+                    
+                    // Show popup
+                    popup.classList.add('show');
+                });
+            });
+            
+            // Hide popup when clicking anywhere else
+            document.addEventListener('click', function() {
+                popup.classList.remove('show');
+            });
+            
+            // Add hover effects
+            highlightedWords.forEach(word => {
+                word.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                word.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

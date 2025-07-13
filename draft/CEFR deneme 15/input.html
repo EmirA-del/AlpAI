@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Reading - Analyze Your Text</title>
+    <meta name="description" content="Enter your text or URL to get CEFR-level word highlighting and analysis with Vibe Reading.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">    <link rel="stylesheet" href="input-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <h2>Vibe Reading</h2>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html#features" class="nav-link">Features</a>
+                <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+                <a href="index.html#pricing" class="nav-link">Pricing</a>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="input-page">
+        <!-- Geometric Background -->
+        <div class="input-geometric-bg">
+            <div class="input-bg-gradient"></div>
+            <div class="input-shape input-shape-1"></div>
+            <div class="input-shape input-shape-2"></div>
+            <div class="input-shape input-shape-3"></div>
+        </div>
+
+        <div class="input-container">
+            <!-- Page Header -->
+            <div class="input-header">
+                <div class="input-badge">
+                    <div class="badge-dot"></div>
+                    <span>CEFR Text Analysis</span>
+                </div>
+                <h1 class="input-title">
+                    <span class="animated-text">Analyze Your Text</span>
+                </h1>
+                <p class="input-subtitle">
+                    Enter your text or paste a URL to get instant CEFR-level word highlighting and difficulty analysis.
+                </p>
+            </div>
+
+            <!-- Main Input Section -->
+            <div class="input-main">
+                <!-- Left Side - Input Controls -->
+                <div class="input-section">
+                    <!-- CEFR Level Selector -->
+                    <div class="level-selector-card">
+                        <div class="card-header">
+                            <h3>Your CEFR Level</h3>
+                            <p>We'll highlight words above your current level</p>
+                        </div>
+                        <div class="level-selector">
+                            <input type="radio" id="level-a1" name="cefr-level" value="A1">
+                            <label for="level-a1" class="level-option">
+                                <span class="level-indicator level-a1"></span>
+                                <div class="level-info">
+                                    <span class="level-name">A1</span>
+                                    <span class="level-desc">Beginner</span>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="level-a2" name="cefr-level" value="A2">
+                            <label for="level-a2" class="level-option">
+                                <span class="level-indicator level-a2"></span>
+                                <div class="level-info">
+                                    <span class="level-name">A2</span>
+                                    <span class="level-desc">Elementary</span>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="level-b1" name="cefr-level" value="B1" checked>
+                            <label for="level-b1" class="level-option">
+                                <span class="level-indicator level-b1"></span>
+                                <div class="level-info">
+                                    <span class="level-name">B1</span>
+                                    <span class="level-desc">Intermediate</span>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="level-b2" name="cefr-level" value="B2">
+                            <label for="level-b2" class="level-option">
+                                <span class="level-indicator level-b2"></span>
+                                <div class="level-info">
+                                    <span class="level-name">B2</span>
+                                    <span class="level-desc">Upper-Intermediate</span>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="level-c1" name="cefr-level" value="C1">
+                            <label for="level-c1" class="level-option">
+                                <span class="level-indicator level-c1"></span>
+                                <div class="level-info">
+                                    <span class="level-name">C1</span>
+                                    <span class="level-desc">Advanced</span>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="level-c2" name="cefr-level" value="C2">
+                            <label for="level-c2" class="level-option">
+                                <span class="level-indicator level-c2"></span>
+                                <div class="level-info">
+                                    <span class="level-name">C2</span>
+                                    <span class="level-desc">Proficient</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Input Method Tabs -->
+                    <div class="input-method-card">
+                        <div class="card-header">
+                            <h3>Add Your Content</h3>
+                            <p>Choose how you'd like to input your text</p>
+                        </div>
+                        
+                        <div class="input-tabs">
+                            <button class="tab-button active" data-tab="text">
+                                <span class="tab-icon">📝</span>
+                                <span>Paste Text</span>
+                            </button>
+                            <button class="tab-button" data-tab="url">
+                                <span class="tab-icon">🌐</span>
+                                <span>From URL</span>
+                            </button>
+                        </div>
+
+                        <!-- Text Input Tab -->
+                        <div class="tab-content active" id="text-tab">
+                            <div class="input-group">
+                                <label for="text-input" class="input-label">Your Text</label>
+                                <textarea 
+                                    id="text-input" 
+                                    class="text-input" 
+                                    placeholder="Paste your text here... (up to 500 words)"
+                                    maxlength="3000"
+                                ></textarea>
+                                <div class="input-footer">
+                                    <span class="word-count">0 words</span>
+                                    <span class="character-count">0/3000 characters</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- URL Input Tab -->
+                        <div class="tab-content" id="url-tab">
+                            <div class="input-group">
+                                <label for="url-input" class="input-label">Article URL</label>
+                                <div class="url-input-wrapper">
+                                    <input 
+                                        type="url" 
+                                        id="url-input" 
+                                        class="url-input" 
+                                        placeholder="https://example.com/article"
+                                    >
+                                    <button class="fetch-button" type="button">
+                                        <span class="fetch-icon">🔗</span>
+                                        <span>Fetch</span>
+                                    </button>
+                                </div>
+                                <div class="url-help">
+                                    <span class="help-text">We'll extract the main article content automatically</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analyze Button -->
+                        <div class="analyze-section">
+                            <button class="analyze-button gradient-button" id="analyze-btn" disabled>
+                                <span class="analyze-icon">✨</span>
+                                <span class="analyze-text">Analyze Text</span>
+                                <span class="analyze-loading" style="display: none;">
+                                    <div class="loading-spinner"></div>
+                                    <span>Analyzing...</span>
+                                </span>
+                            </button>
+                            <p class="analyze-note">Processing typically takes 3-5 seconds</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Preview/Results -->
+                <div class="preview-section">
+                    <div class="preview-card">
+                        <div class="card-header">
+                            <h3>Live Preview</h3>
+                            <p>See how your text will be highlighted</p>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div class="preview-empty" id="preview-empty">
+                            <div class="empty-icon">📖</div>
+                            <h4>Your text will appear here</h4>
+                            <p>Enter text or paste a URL to see the CEFR analysis preview</p>
+                            
+                            <!-- Sample Text for Demo -->
+                            <div class="sample-demo">
+                                <p class="sample-label">Sample text with B1 level highlighting:</p>
+                                <div class="sample-text">
+                                    <p>
+                                        The cat sat on the comfortable armchair, 
+                                        <span class="level-b2">contemplating</span> the 
+                                        <span class="level-c1">philosophical</span> 
+                                        <span class="level-b2">implications</span> of its afternoon nap.
+                                    </p>
+                                </div>
+                                <div class="sample-legend">
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-b2"></span>
+                                        <span>B2 words</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-c1"></span>
+                                        <span>C1 words</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview Content (Hidden initially) -->
+                        <div class="preview-content" id="preview-content" style="display: none;">
+                            <div class="preview-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="total-words">0</span>
+                                    <span class="stat-label">Total Words</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="highlighted-words">0</span>
+                                    <span class="stat-label">Above Your Level</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="difficulty-percentage">0%</span>
+                                    <span class="stat-label">Difficulty</span>
+                                </div>
+                            </div>
+                            
+                            <div class="preview-text" id="preview-text">
+                                <!-- Analyzed text will appear here -->
+                            </div>
+                            
+                            <div class="preview-legend">
+                                <h4>CEFR Levels</h4>
+                                <div class="legend-grid">
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-a1"></span>
+                                        <span>A1 - Beginner</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-a2"></span>
+                                        <span>A2 - Elementary</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-b1"></span>
+                                        <span>B1 - Intermediate</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-b2"></span>
+                                        <span>B2 - Upper-Inter.</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-c1"></span>
+                                        <span>C1 - Advanced</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="level-indicator level-unknown"></span>
+                                        <span>C2+ - Expert</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="input-script.js"></script>
+</body>
+</html> 

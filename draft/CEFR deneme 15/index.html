@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Reading - Read Anything, Feel Like a Native</title>
+    <meta name="description" content="Select your CEFR level and we'll highlight only challenging words above your ability. Focus on vocabulary that pushes you forward with Vibe Reading.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Vibe Reading</h2>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-dropdown">
+                    <button class="nav-trigger" aria-expanded="false">
+                        Features
+                        <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-content">
+                        <div class="nav-dropdown-grid">
+                            <a href="#features" class="nav-dropdown-item">
+                                <div class="nav-item-title">🎯 Difficulty Filtering</div>
+                                <div class="nav-item-desc">Highlight only challenging words above your level</div>
+                            </a>
+                            <a href="#features" class="nav-dropdown-item">
+                                <div class="nav-item-title">🌐 Multi-Input</div>
+                                <div class="nav-item-desc">URLs, text, files, browser extension</div>
+                            </a>
+                            <a href="#features" class="nav-dropdown-item">
+                                <div class="nav-item-title">🔊 Interactive Experience</div>
+                                <div class="nav-item-desc">Hover definitions and pronunciation</div>
+                            </a>
+                            <a href="#features" class="nav-dropdown-item">
+                                <div class="nav-item-title">🎨 Visual Learning</div>
+                                <div class="nav-item-desc">Color-coded words with customization</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <div class="nav-dropdown">
+                    <button class="nav-trigger" aria-expanded="false">
+                        Pricing
+                        <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-content">
+                        <div class="nav-pricing-grid">
+                            <a href="#pricing" class="nav-dropdown-item">
+                                <div class="nav-item-title">💳 Monthly Plan</div>
+                                <div class="nav-item-desc">$15/month - cancel anytime</div>
+                            </a>
+                            <a href="#pricing" class="nav-dropdown-item">
+                                <div class="nav-item-title">⭐ Yearly Plan</div>
+                                <div class="nav-item-desc">$13.50/month - save 10%</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="input.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Geometric Background Elements -->
+        <div class="geometric-bg">
+            <div class="bg-gradient"></div>
+            <div class="elegant-shape shape-1"></div>
+            <div class="elegant-shape shape-2"></div>
+            <div class="elegant-shape shape-3"></div>
+            <div class="elegant-shape shape-4"></div>
+            <div class="elegant-shape shape-5"></div>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <!-- Badge -->
+                <div class="hero-badge">
+                    <div class="badge-dot"></div>
+                    <span>AI Language Learning</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="title-line-1">Read Anything,</span>
+                    <br>
+                    <span class="title-line-2">Feel Like a Native</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Select your CEFR level and we'll highlight only the challenging words above your current ability. Focus on vocabulary that pushes you forward, not words you already know.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Time Reduction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3x</span>
+                        <span class="stat-label">More Reading</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">40%</span>
+                        <span class="stat-label">Better Retention</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <a href="input.html" class="gradient-button">Get Started Now</a>
+                </div>
+            </div>
+            <div class="hero-demo">
+                <div class="demo-window">
+                    <div class="demo-header">
+                        <div class="demo-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="demo-url">cefrreader.com</span>
+                    </div>
+                    <div class="demo-content">
+                        <div class="demo-level-selector">
+                            <span class="demo-label">Your Level: <strong>B1</strong></span>
+                            <span class="demo-instruction">Highlighting B2+ words</span>
+                        </div>
+                        <p class="demo-text">
+                            The cat sat on the comfortable armchair, <span class="level-b2">contemplating</span> the <span class="level-c1">philosophical</span> <span class="level-b2">implications</span> of its afternoon nap.
+                        </p>
+                        <div class="demo-explanation">
+                            <span class="explanation-text">✨ Only challenging words above your level are highlighted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Gradient Overlay -->
+        <div class="hero-gradient-overlay"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <!-- Geometric Background Elements -->
+        <div class="features-geometric-bg">
+            <div class="features-bg-gradient"></div>
+            <div class="features-shape features-shape-1"></div>
+            <div class="features-shape features-shape-2"></div>
+            <div class="features-shape features-shape-3"></div>
+            <div class="features-shape features-shape-4"></div>
+        </div>
+        
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything You Need to Learn Faster</h2>
+                <p>Powerful features designed to accelerate your language learning journey</p>
+            </div>
+            
+            <!-- Bento Grid -->
+            <div class="bento-grid">
+                <div class="bento-item bento-large">
+                    <div class="bento-pattern"></div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <div class="bento-icon">
+                                <span class="icon-emoji">🎯</span>
+                            </div>
+                            <span class="bento-status">Live</span>
+                        </div>
+                        <div class="bento-info">
+                            <h3>Smart Difficulty Filtering <span class="bento-meta">Level-based</span></h3>
+                            <p>Select your CEFR level and we'll highlight only the challenging words above your current ability. Focus on what matters.</p>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-tags">
+                                <span class="tag">#Filtering</span>
+                                <span class="tag">#Adaptive</span>
+                                <span class="tag">#CEFR</span>
+                            </div>
+                            <span class="bento-cta">Explore →</span>
+                        </div>
+                    </div>
+                    <div class="bento-border"></div>
+                </div>
+                
+                <div class="bento-item">
+                    <div class="bento-pattern"></div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <div class="bento-icon">
+                                <span class="icon-emoji">🌐</span>
+                            </div>
+                            <span class="bento-status">Updated</span>
+                        </div>
+                        <div class="bento-info">
+                            <h3>Multi-Input Support <span class="bento-meta">4 methods</span></h3>
+                            <p>Process URLs, paste text, upload files, or use browser extension for seamless content import.</p>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-tags">
+                                <span class="tag">#URL</span>
+                                <span class="tag">#Files</span>
+                            </div>
+                            <span class="bento-cta">Try Now →</span>
+                        </div>
+                    </div>
+                    <div class="bento-border"></div>
+                </div>
+                
+                <div class="bento-item bento-large">
+                    <div class="bento-pattern"></div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <div class="bento-icon">
+                                <span class="icon-emoji">🎨</span>
+                            </div>
+                            <span class="bento-status">Active</span>
+                        </div>
+                        <div class="bento-info">
+                            <h3>Visual Learning <span class="bento-meta">5 levels</span></h3>
+                            <p>Color-coded words with accessibility-friendly design and customizable themes for enhanced comprehension.</p>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-tags">
+                                <span class="tag">#Visual</span>
+                                <span class="tag">#Colors</span>
+                            </div>
+                            <span class="bento-cta">Customize →</span>
+                        </div>
+                    </div>
+                    <div class="bento-border"></div>
+                </div>
+                
+                <div class="bento-item">
+                    <div class="bento-pattern"></div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <div class="bento-icon">
+                                <span class="icon-emoji">🔊</span>
+                            </div>
+                            <span class="bento-status">Beta</span>
+                        </div>
+                        <div class="bento-info">
+                            <h3>Interactive Experience <span class="bento-meta">Real-time</span></h3>
+                            <p>Hover for instant definitions, click for detailed info, and listen to native pronunciation.</p>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-tags">
+                                <span class="tag">#Audio</span>
+                                <span class="tag">#Interactive</span>
+                            </div>
+                            <span class="bento-cta">Listen →</span>
+                        </div>
+                    </div>
+                    <div class="bento-border"></div>
+                </div>
+                
+                <div class="bento-item">
+                    <div class="bento-pattern"></div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <div class="bento-icon">
+                                <span class="icon-emoji">📊</span>
+                            </div>
+                            <span class="bento-status">Live</span>
+                        </div>
+                        <div class="bento-info">
+                            <h3>Progressive Learning <span class="bento-meta">Level-based</span></h3>
+                            <p>Start at your level and gradually encounter more challenging vocabulary as you improve.</p>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-tags">
+                                <span class="tag">#Filtering</span>
+                                <span class="tag">#Adaptive</span>
+                            </div>
+                            <span class="bento-cta">Filter →</span>
+                        </div>
+                    </div>
+                    <div class="bento-border"></div>
+                </div>
+                
+                <div class="bento-item">
+                    <div class="bento-pattern"></div>
+                    <div class="bento-content">
+                        <div class="bento-header">
+                            <div class="bento-icon">
+                                <span class="icon-emoji">🌍</span>
+                            </div>
+                            <span class="bento-status">Coming</span>
+                        </div>
+                        <div class="bento-info">
+                            <h3>Multi-Language <span class="bento-meta">4 languages</span></h3>
+                            <p>Starting with English, expanding to Spanish, French, and German for global learners.</p>
+                        </div>
+                        <div class="bento-footer">
+                            <div class="bento-tags">
+                                <span class="tag">#Global</span>
+                                <span class="tag">#Expansion</span>
+                            </div>
+                            <span class="bento-cta">Soon →</span>
+                        </div>
+                    </div>
+                    <div class="bento-border"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>From 30 Minutes to 5 Seconds</h2>
+                <p>See how we've revolutionized language learning preparation</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Select Your Level</h3>
+                        <p>Choose your CEFR level (A1-C1) to set your learning baseline</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Add Your Content</h3>
+                        <p>Paste any article, URL, or text you want to read and learn from</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Focus on Growth</h3>
+                        <p>Only challenging words above your level are highlighted - perfect for progressive learning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <!-- Geometric Background Elements -->
+        <div class="pricing-geometric-bg">
+            <div class="pricing-shape pricing-shape-1"></div>
+            <div class="pricing-shape pricing-shape-2"></div>
+            <div class="pricing-shape pricing-shape-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>One price, unlimited access. No hidden fees, no recurring charges.</p>
+            </div>
+            
+            <!-- Billing Toggle -->
+            <div class="pricing-toggle">
+                <span class="toggle-label">Monthly</span>
+                <div class="pricing-switch">
+                    <input type="checkbox" id="billing-toggle" class="switch-input">
+                    <label for="billing-toggle" class="switch-label">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+                <span class="toggle-label">Yearly</span>
+                <span class="discount-badge">Save 10%</span>
+            </div>
+
+            <div class="pricing-container">
+                <!-- Single Premium Card -->
+                <div class="pricing-card pricing-card-premium">
+                    <div class="pricing-header">
+                        <div class="pricing-badge pricing-badge-popular">Best Value</div>
+                        <h3>Unlimited Access</h3>
+                        <p class="pricing-description">Everything you need to accelerate learning</p>
+                        <div class="pricing-price">
+                            <span class="price-amount" data-monthly="$15" data-yearly="$13.50">$15</span>
+                            <span class="price-period" data-monthly="per month" data-yearly="per month">per month</span>
+                        </div>
+                        <div class="pricing-billing">
+                            <span class="billing-text" data-monthly="Billed monthly" data-yearly="Billed $162 annually">Billed monthly</span>
+                        </div>
+                        <div class="pricing-value">
+                            <span class="value-text">Pays for itself after just 2-3 articles</span>
+                        </div>
+                    </div>
+                    <div class="pricing-content">
+                        <div class="pricing-separator"></div>
+                        <ul class="pricing-features">
+                            <li class="pricing-feature">
+                                <svg class="feature-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                                    <path d="M6.5 8.5l1.5 1.5L11.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span><strong>Unlimited articles</strong> processing</span>
+                            </li>
+                            <li class="pricing-feature">
+                                <svg class="feature-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                                    <path d="M6.5 8.5l1.5 1.5L11.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span><strong>URL, text & file</strong> input support</span>
+                            </li>
+                            <li class="pricing-feature">
+                                <svg class="feature-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                                    <path d="M6.5 8.5l1.5 1.5L11.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span><strong>Advanced definitions</strong> & explanations</span>
+                            </li>
+                            <li class="pricing-feature">
+                                <svg class="feature-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                                    <path d="M6.5 8.5l1.5 1.5L11.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span><strong>Difficulty filtering</strong> controls</span>
+                            </li>
+                            <li class="pricing-feature">
+                                <svg class="feature-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                                    <path d="M6.5 8.5l1.5 1.5L11.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span><strong>Priority support</strong> & updates</span>
+                            </li>
+                            <li class="pricing-feature">
+                                <svg class="feature-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="8" fill="currentColor"/>
+                                    <path d="M6.5 8.5l1.5 1.5L11.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span><strong>Cancel anytime</strong> - full control</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pricing-footer">
+                        <button class="btn btn-primary pricing-btn">
+                            Get Started
+                            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <p class="pricing-guarantee">30-day money-back guarantee</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Language Learning?</h2>
+                <p>Join thousands of learners who've accelerated their progress with AI-powered content simplification</p>
+                <div class="cta-buttons">
+                    <a href="input.html" class="btn btn-primary btn-large btn-shine">Get Started</a>
+                    <button class="btn btn-outline btn-large btn-shine">View Pricing</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Vibe Reading</h3>
+                    <p>Democratizing language learning by making authentic content accessible to learners at any proficiency level.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#demo">Demo</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#help">Help Center</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#docs">Documentation</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#about">About</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#careers">Careers</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vibe Reading. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 

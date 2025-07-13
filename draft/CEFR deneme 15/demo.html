@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Reading - CEFR Demo</title>
+    <meta name="description" content="Interactive CEFR text analysis demo. Try our AI-powered text classifier that highlights challenging words above your level.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Demo-specific styles */
+        .demo-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        .demo-card {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .demo-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .demo-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .demo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .demo-content {
+            padding: 40px;
+        }
+        
+        .controls-section {
+            display: grid;
+            grid-template-columns: 1fr 200px;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .input-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .text-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+        
+        .analyze-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .highlighted-text {
+            background: white;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            padding: 25px;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .cefr-word {
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .cefr-word:hover {
+            transform: scale(1.05);
+        }
+        
+        .level-selector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .level-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .results-section {
+            margin-top: 30px;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .level-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .legend-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .loading::after {
+            content: "...";
+            animation: dots 1.5s steps(3, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: "."; }
+            40% { content: ".."; }
+            60%, 100% { content: "..."; }
+        }
+        
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .sample-texts {
+            margin-bottom: 20px;
+        }
+        
+        .sample-text-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .sample-text-btn:hover {
+            background: #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            .controls-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .demo-header h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-content {
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-card">
+            <div class="demo-header">
+                <h1>🎯 CEFR Text Analyzer</h1>
+                <p>Experience our AI-powered CEFR classification system. Enter any text and see which words are challenging for your level.</p>
+            </div>
+            
+            <div class="demo-content">
+                <!-- Sample texts for quick testing -->
+                <div class="sample-texts">
+                    <label style="font-weight: 600; display: block; margin-bottom: 10px;">Try these sample texts:</label>
+                    <button class="sample-text-btn" onclick="loadSampleText('beginner')">A1-A2 Text</button>
+                    <button class="sample-text-btn" onclick="loadSampleText('intermediate')">B1-B2 Text</button>
+                    <button class="sample-text-btn" onclick="loadSampleText('advanced')">C1-C2 Text</button>
+                </div>
+                
+                <!-- Input controls -->
+                <div class="controls-section">
+                    <div class="input-group">
+                        <label for="textInput">Enter your text:</label>
+                        <textarea 
+                            id="textInput" 
+                            class="text-input" 
+                            placeholder="Paste or type any English text here to see CEFR word classification...">The cat sat on the comfortable armchair, contemplating the philosophical implications of its afternoon nap.</textarea>
+                    </div>
+                    
+                    <div class="level-selector">
+                        <label for="levelSelect">Your CEFR Level:</label>
+                        <select id="levelSelect" class="level-select">
+                            <option value="A1">A1 - Beginner</option>
+                            <option value="A2">A2 - Elementary</option>
+                            <option value="B1" selected>B1 - Intermediate</option>
+                            <option value="B2">B2 - Upper-Intermediate</option>
+                            <option value="C1">C1 - Advanced</option>
+                            <option value="C2">C2 - Proficient</option>
+                        </select>
+                        <button id="analyzeBtn" class="analyze-btn" onclick="analyzeText()">
+                            Analyze Text
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Results section -->
+                <div id="resultsSection" class="results-section" style="display: none;">
+                    <div class="results-header">
+                        <h3 class="results-title">Analysis Results</h3>
+                    </div>
+                    
+                    <!-- Statistics -->
+                    <div id="statsGrid" class="stats-grid">
+                        <!-- Stats will be populated by JavaScript -->
+                    </div>
+                    
+                    <!-- CEFR Level Legend -->
+                    <div class="level-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #32CD32;"></div>
+                            <span class="legend-label">A2 - Elementary</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #FFD700;"></div>
+                            <span class="legend-label">B1 - Intermediate</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #FFA500;"></div>
+                            <span class="legend-label">B2 - Upper-Intermediate</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #FF6347;"></div>
+                            <span class="legend-label">C1 - Advanced</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #8B0000;"></div>
+                            <span class="legend-label">C2 - Proficient</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #808080;"></div>
+                            <span class="legend-label">Unknown</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Highlighted text -->
+                    <div id="highlightedText" class="highlighted-text">
+                        <!-- Highlighted text will appear here -->
+                    </div>
+                </div>
+                
+                <!-- Loading state -->
+                <div id="loadingState" class="loading" style="display: none;">
+                    Analyzing text
+                </div>
+                
+                <!-- Error state -->
+                <div id="errorState" class="error" style="display: none;">
+                    <!-- Error message will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample texts for different levels
+        const sampleTexts = {
+            beginner: "I am a student. I go to school every day. I have a cat and a dog. They are my pets. I like to read books and play games. My family is very nice.",
+            intermediate: "Last weekend, I decided to visit the local museum with my friends. The exhibition was quite interesting and educational. We learned about ancient civilizations and their cultural achievements. The guide explained everything clearly and answered all our questions.",
+            advanced: "The contemporary philosophical discourse surrounding artificial intelligence has generated unprecedented scholarly debate. Researchers are contemplating the profound implications of cognitive enhancement technologies, while simultaneously grappling with the ethical paradigms that should govern such revolutionary developments."
+        };
+        
+        let currentAnalysis = null;
+        
+        function loadSampleText(level) {
+            const textInput = document.getElementById('textInput');
+            textInput.value = sampleTexts[level];
+            
+            // Auto-select appropriate CEFR level
+            const levelSelect = document.getElementById('levelSelect');
+            if (level === 'beginner') levelSelect.value = 'A2';
+            else if (level === 'intermediate') levelSelect.value = 'B1';
+            else if (level === 'advanced') levelSelect.value = 'C1';
+        }
+        
+        async function analyzeText() {
+            const textInput = document.getElementById('textInput');
+            const levelSelect = document.getElementById('levelSelect');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const resultsSection = document.getElementById('resultsSection');
+            const loadingState = document.getElementById('loadingState');
+            const errorState = document.getElementById('errorState');
+            
+            const text = textInput.value.trim();
+            const targetLevel = levelSelect.value;
+            
+            if (!text) {
+                showError('Please enter some text to analyze.');
+                return;
+            }
+            
+            // Show loading state
+            hideAllStates();
+            loadingState.style.display = 'block';
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = 'Analyzing...';
+            
+            try {
+                // For demo purposes, we'll simulate the API call with our JavaScript classifier
+                // In production, this would be an actual API call to your Flask backend
+                
+                const analysis = await simulateCEFRClassification(text, targetLevel);
+                
+                // Update UI with results
+                displayResults(analysis);
+                resultsSection.style.display = 'block';
+                
+            } catch (error) {
+                console.error('Analysis error:', error);
+                showError('Failed to analyze text. Please try again.');
+            } finally {
+                // Reset button state
+                loadingState.style.display = 'none';
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = 'Analyze Text';
+            }
+        }
+        
+        function hideAllStates() {
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('errorState').style.display = 'none';
+        }
+        
+        function showError(message) {
+            hideAllStates();
+            const errorState = document.getElementById('errorState');
+            errorState.textContent = message;
+            errorState.style.display = 'block';
+        }
+        
+        async function simulateCEFRClassification(text, targetLevel) {
+            // Simulate API delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Simple word classification based on length and complexity
+            const words = text.toLowerCase().match(/\b[a-z]+\b/g) || [];
+            const levelOrder = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+            const targetIndex = levelOrder.indexOf(targetLevel);
+            
+            // Basic word classification rules (simplified)
+            const basicWords = ['the', 'a', 'an', 'and', 'or', 'but', 'is', 'are', 'was', 'were', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'have', 'has', 'had', 'do', 'does', 'did', 'cat', 'dog', 'go', 'come', 'get', 'see', 'know', 'think', 'take', 'want', 'use', 'find', 'give', 'tell', 'ask', 'try', 'feel', 'become', 'leave', 'put', 'mean', 'keep', 'let', 'begin', 'help', 'talk', 'turn', 'start', 'show', 'play', 'run', 'move', 'live', 'believe', 'bring', 'happen', 'write', 'sit', 'stand', 'lose', 'pay', 'meet', 'include', 'continue', 'set', 'learn', 'change', 'lead', 'understand', 'watch', 'follow', 'stop', 'create', 'speak', 'read', 'allow', 'add', 'spend', 'grow', 'open', 'walk', 'win', 'offer', 'remember', 'love', 'consider', 'appear', 'buy', 'wait', 'serve', 'die', 'send', 'expect', 'build', 'stay', 'fall', 'cut', 'reach', 'kill', 'remain'];
+            const intermediateWords = ['comfortable', 'interesting', 'important', 'different', 'possible', 'available', 'popular', 'able', 'early', 'clear', 'sure', 'hot', 'cold', 'fine', 'political', 'bad', 'medical', 'current', 'human', 'environmental', 'mental', 'legal', 'social', 'economic', 'financial', 'international', 'historical', 'cultural', 'educational', 'professional', 'personal', 'special', 'physical', 'technical', 'scientific', 'individual', 'successful', 'difficult', 'serious', 'similar', 'recent', 'beautiful', 'wonderful', 'terrible', 'natural', 'common', 'careful', 'useful', 'helpful', 'powerful', 'peaceful'];
+            const advancedWords = ['contemplating', 'implications', 'philosophical', 'unprecedented', 'contemporary', 'sophisticated', 'comprehensive', 'methodology', 'implementation', 'significance', 'phenomenon', 'hypothesis', 'theoretical', 'empirical', 'cognitive', 'paradigm', 'substantial', 'predominantly', 'intrinsic', 'revolutionary', 'extraordinary', 'fundamental', 'considerable', 'intellectual', 'psychological', 'technological', 'controversial', 'approximately', 'essentially', 'potentially', 'significantly', 'consequently', 'furthermore', 'nevertheless', 'alternative', 'appropriate', 'sufficient', 'efficient', 'consistent', 'persistent', 'resistant', 'assistant', 'relevant', 'evident', 'apparent', 'transparent', 'coherent', 'adjacent', 'subsequent', 'frequent'];
+            
+            function classifyWord(word) {
+                if (basicWords.includes(word) || word.length <= 3) return 'A1';
+                if (word.length <= 5) return 'A2';
+                if (intermediateWords.includes(word) || word.length <= 8) return 'B1';
+                if (word.length <= 10) return 'B2';
+                if (advancedWords.includes(word) || word.length <= 12) return 'C1';
+                return 'C2';
+            }
+            
+            const wordClassifications = words.map(word => {
+                const level = classifyWord(word);
+                const levelIndex = levelOrder.indexOf(level);
+                return {
+                    word: word,
+                    level: level,
+                    is_challenging: levelIndex > targetIndex,
+                    level_index: levelIndex
+                };
+            });
+            
+            const challengingWords = wordClassifications.filter(w => w.is_challenging);
+            const challengingPercentage = (challengingWords.length / words.length) * 100;
+            
+            // Generate level distribution
+            const levelCounts = {};
+            wordClassifications.forEach(w => {
+                levelCounts[w.level] = (levelCounts[w.level] || 0) + 1;
+            });
+            
+            const cefr_percentages = {};
+            Object.keys(levelCounts).forEach(level => {
+                cefr_percentages[level] = (levelCounts[level] / words.length) * 100;
+            });
+            
+            return {
+                word_classifications: wordClassifications,
+                target_level: targetLevel,
+                challenging_words_count: challengingWords.length,
+                challenging_percentage: Math.round(challengingPercentage * 10) / 10,
+                total_words: words.length,
+                recommended_level: determineRecommendedLevel(cefr_percentages),
+                complexity_analysis: {
+                    num_sentences: text.split(/[.!?]+/).filter(s => s.trim().length > 0).length,
+                    num_words: words.length,
+                    avg_words_per_sentence: Math.round((words.length / Math.max(1, text.split(/[.!?]+/).filter(s => s.trim().length > 0).length)) * 10) / 10,
+                    avg_chars_per_word: Math.round((words.reduce((sum, word) => sum + word.length, 0) / words.length) * 10) / 10,
+                    cefr_percentages: cefr_percentages
+                }
+            };
+        }
+        
+        function determineRecommendedLevel(cefr_percentages) {
+            const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+            let cumulativeDifficulty = 0;
+            
+            for (let i = levels.length - 1; i >= 0; i--) {
+                const level = levels[i];
+                if (cefr_percentages[level]) {
+                    cumulativeDifficulty += cefr_percentages[level];
+                    if (cumulativeDifficulty > 15) {
+                        return i > 0 ? levels[i - 1] : level;
+                    }
+                }
+            }
+            
+            return 'A2';
+        }
+        
+        function displayResults(analysis) {
+            currentAnalysis = analysis;
+            
+            // Update statistics
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <span class="stat-number">${analysis.total_words}</span>
+                    <div class="stat-label">Total Words</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${analysis.challenging_words_count}</span>
+                    <div class="stat-label">Challenging Words</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${analysis.challenging_percentage}%</span>
+                    <div class="stat-label">Above Your Level</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${analysis.recommended_level}</span>
+                    <div class="stat-label">Recommended Level</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${analysis.complexity_analysis.avg_words_per_sentence}</span>
+                    <div class="stat-label">Avg Words/Sentence</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${analysis.complexity_analysis.avg_chars_per_word}</span>
+                    <div class="stat-label">Avg Chars/Word</div>
+                </div>
+            `;
+            
+            // Generate highlighted text
+            const highlightedText = generateHighlightedHTML(
+                document.getElementById('textInput').value,
+                analysis.word_classifications
+            );
+            
+            document.getElementById('highlightedText').innerHTML = highlightedText;
+        }
+        
+        function generateHighlightedHTML(originalText, wordClassifications) {
+            const levelColors = {
+                'A1': '#90EE90',
+                'A2': '#32CD32',
+                'B1': '#FFD700',
+                'B2': '#FFA500',
+                'C1': '#FF6347',
+                'C2': '#8B0000',
+                'unknown': '#808080'
+            };
+            
+            const words = originalText.split(/(\s+|[.,;:!?])/);
+            let classificationIndex = 0;
+            
+            return words.map(word => {
+                if (/^\s*$/.test(word) || /^[.,;:!?]+$/.test(word)) {
+                    return word; // Return whitespace and punctuation as-is
+                }
+                
+                const cleanWord = word.toLowerCase().replace(/[^a-z]/g, '');
+                if (cleanWord && classificationIndex < wordClassifications.length) {
+                    const classification = wordClassifications[classificationIndex];
+                    classificationIndex++;
+                    
+                    if (classification.is_challenging) {
+                        const color = levelColors[classification.level] || levelColors.unknown;
+                        return `<span class="cefr-word level-${classification.level.toLowerCase()}" 
+                                     style="background-color: ${color}; padding: 2px 4px; border-radius: 3px; cursor: pointer;" 
+                                     data-level="${classification.level}" 
+                                     title="CEFR Level: ${classification.level}">${word}</span>`;
+                    }
+                }
+                
+                return word;
+            }).join('');
+        }
+        
+        // Add click handlers for word tooltips
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('cefr-word')) {
+                const level = e.target.getAttribute('data-level');
+                const word = e.target.textContent;
+                alert(`Word: "${word}"\nCEFR Level: ${level}`);
+            }
+        });
+        
+        // Auto-analyze on page load with default text
+        document.addEventListener('DOMContentLoaded', function() {
+            // Small delay to ensure everything is loaded
+            setTimeout(() => {
+                if (document.getElementById('textInput').value.trim()) {
+                    analyzeText();
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html> 

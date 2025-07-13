@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEFR Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-container { max-width: 800px; margin: 0 auto; }
+        textarea { width: 100%; height: 100px; margin: 10px 0; }
+        button { padding: 10px 20px; font-size: 16px; margin: 10px 0; }
+        .result { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .loading { color: #666; }
+        .error { color: red; }
+        .success { color: green; }
+        .level-b2 { background-color: rgba(255, 165, 0, 0.3); padding: 2px 4px; border-radius: 3px; }
+        .level-c1 { background-color: rgba(255, 99, 71, 0.3); padding: 2px 4px; border-radius: 3px; }
+        .level-c2 { background-color: rgba(139, 0, 0, 0.3); padding: 2px 4px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>CEFR Text Analyzer Test</h1>
+        <p><strong>New Feature:</strong> Click on any highlighted word to see its definition!</p>
+        
+        <div>
+            <label>Select your CEFR level:</label>
+            <select id="level-select">
+                <option value="A1">A1 - Beginner</option>
+                <option value="A2">A2 - Elementary</option>
+                <option value="B1" selected>B1 - Intermediate</option>
+                <option value="B2">B2 - Upper-Intermediate</option>
+                <option value="C1">C1 - Advanced</option>
+                <option value="C2">C2 - Proficient</option>
+            </select>
+        </div>
+        
+        <div>
+            <label>Enter text to analyze:</label>
+            <textarea id="text-input" placeholder="Enter your text here...">This is a sophisticated philosophical contemplation about unprecedented circumstances.</textarea>
+        </div>
+        
+        <button id="analyze-btn">Analyze Text</button>
+        
+        <div id="result" class="result" style="display: none;">
+            <h3>Analysis Result:</h3>
+            <div id="result-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const textInput = document.getElementById('text-input');
+        const levelSelect = document.getElementById('level-select');
+        const result = document.getElementById('result');
+        const resultContent = document.getElementById('result-content');
+
+        analyzeBtn.addEventListener('click', async () => {
+            const text = textInput.value.trim();
+            const level = levelSelect.value;
+            
+            if (!text) {
+                alert('Please enter some text to analyze');
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = 'Analyzing...';
+            result.style.display = 'block';
+            resultContent.innerHTML = '<div class="loading">🔄 Analyzing text...</div>';
+
+            try {
+                const response = await fetch('http://localhost:5001/api/classify', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        target_level: level
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    const analysis = data.analysis;
+                    resultContent.innerHTML = `
+                        <div class="success">✅ Analysis completed successfully!</div>
+                        <h4>Highlighted Text:</h4>
+                        <div style="line-height: 1.6;">${data.highlighted_html}</div>
+                        <h4>Statistics:</h4>
+                        <ul>
+                            <li><strong>Total words:</strong> ${analysis.total_words}</li>
+                            <li><strong>Challenging words:</strong> ${analysis.challenging_words_count} (${analysis.challenging_percentage}%)</li>
+                            <li><strong>Recommended level:</strong> ${analysis.recommended_level}</li>
+                        </ul>
+                        <h4>Word Classifications:</h4>
+                        <ul>
+                            ${analysis.word_classifications.map(w => 
+                                `<li><strong>${w.word}</strong>: ${w.level} ${w.is_challenging ? '(challenging)' : '(known)'}</li>`
+                            ).join('')}
+                        </ul>
+                    `;
+                } else {
+                    throw new Error(data.error || 'Analysis failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultContent.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+            } finally {
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = 'Analyze Text';
+            }
+        });
+    </script>
+</body>
+</html> 
