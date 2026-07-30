@@ -1,0 +1,13 @@
+{
+  "universe": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "DOGEUSDT",
+               "ADAUSDT", "LINKUSDT", "AVAXUSDT", "DOTUSDT", "LTCUSDT", "TRXUSDT"],
+  "n_select": 3,
+  "rotation_days": 61,
+  "momentum_days": 61,
+  "strategy": "breakout",
+  "breakout_entry": 20,
+  "breakout_exit": 10,
+  "stop_loss": 0.10,
+  "fee": 0.001,
+  "start_cash": 10000.0
+}
