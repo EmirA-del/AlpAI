@@ -1,0 +1,11 @@
+# Python environment — recreate with: python3 -m venv venv && venv/bin/pip install pandas matplotlib requests
+venv/
+__pycache__/
+
+# Downloaded market data — regenerate with download_multi.py / download_prices.py / download_hourly.py
+prices*.csv
+
+# Runtime state of the paper trader (local diary, not source code)
+paper_state.json
+paper_trades.csv
+*.log
